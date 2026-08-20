@@ -3,12 +3,19 @@
 import { useMutation, useQuery } from '@apollo/client/react'
 import { adddetails, getdetails } from './resolver'
 import { useForm } from 'react-hook-form'
-
+import { useState } from 'react'
+const[msid,setid]=useState(null)
 interface gettype{
   getdetails:{
     name:string
-    msg:string
+    message:string
+    msgid:string
   }[]
+}
+
+const getmsgid=(id)=>{
+return setid(id)
+console.log(msid)
 }
 
 
@@ -30,11 +37,14 @@ reset()
 
   return (
     <div>
-      <div>
+      <div className='flex justify-center items-center my-10'>
       {data?.getdetails.map((i,key)=>(
-  <div>
-    {i.name}
-    {i.msg}
+  <div key={key} className='h-fit w-fit border-1 flex justify-center' onClick={(e)=>getmsgid(i.msgid)}>
+    {i.name} <br />
+    {i.message} <br />
+    {i.msgid} <br />
+    <br />
+    <br />
   </div>
  ))}
       </div>
@@ -51,3 +61,4 @@ reset()
 }
 
 export default page
+

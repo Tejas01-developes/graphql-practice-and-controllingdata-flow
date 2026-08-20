@@ -13,7 +13,8 @@ export const getdetails=gql`
 query get{
     getdetails{
         name
-        msg
+        message
+        msgid
     }
 }
 `
