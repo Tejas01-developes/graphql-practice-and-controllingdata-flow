@@ -18,3 +18,13 @@ query get{
     }
 }
 `
+
+export const toggledetails=gql`
+mutation togglefields($msgid:String!,$field:String!){
+    togglefields(msgid:$msgid,field:$field){
+    msgid
+    name,
+    message
+}
+}
+`
